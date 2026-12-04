@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Akyaa 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --W: min(92vw, calc((100svh - 110px) * 0.7068));
+    --E: calc(var(--W) * .72);
+    --EH: calc(var(--E) * .68);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px 0 24px;
+    overflow-x:hidden;
+    background:linear-gradient(160deg,#ffd1e3 0%,#ffb3d1 45%,#ff9cc2 100%);
+    font-family:"Dancing Script","Brush Script MT",cursive;
+  }
+
+  /* floating hearts */
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .hearts span{position:absolute;bottom:-10%;left:var(--x);font-size:var(--s);color:#fff;opacity:0;
+    animation:floatUp var(--d) linear infinite;animation-delay:var(--l)}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.55}100%{transform:translateY(-120svh) rotate(25deg);opacity:0}}
+
+  .scene{position:relative;z-index:1;width:var(--W);aspect-ratio:2480/3508}
+
+  /* ---------- envelope ---------- */
+  .p{position:absolute;left:calc(50% - var(--E)/2);top:calc(50% - var(--EH)/2);
+     width:var(--E);height:var(--EH);opacity:0;animation:envLife 7s forwards}
+  .back{z-index:0;background:linear-gradient(#e8588f,#d63f7a);border-radius:6px;box-shadow:0 14px 30px rgba(150,20,80,.35)}
+  .pocket{z-index:3;background:linear-gradient(160deg,#ff9fc4,#f06292);border-radius:6px;
+          clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+  .flap{z-index:4;height:calc(var(--EH)*.55);background:linear-gradient(#ff7eb0,#ec5f98);
+        clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
+        animation:envLife 7s forwards, flapOpen .9s 1s ease-in-out forwards}
+  .seal{position:absolute;z-index:5;left:calc(50% - var(--W)*.035);top:calc(50% - var(--EH)/2 + var(--EH)*.55 - var(--W)*.05);
+        width:calc(var(--W)*.07);height:calc(var(--W)*.07);display:grid;place-items:center;
+        font-size:calc(var(--W)*.07);line-height:1;color:#fff;font-family:sans-serif;
+        text-shadow:0 2px 6px rgba(120,0,50,.5);opacity:0;animation:sealLife 1.2s forwards}
+  @keyframes envLife{0%{opacity:0}8%{opacity:1}78%{opacity:1}92%{opacity:0}100%{opacity:0}}
+  @keyframes sealLife{0%{opacity:0}15%{opacity:1}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+  @keyframes flapOpen{
+    0%{transform:perspective(700px) rotateX(0);z-index:4}
+    49%{z-index:4}
+    50%{transform:perspective(700px) rotateX(90deg);z-index:1}
+    100%{transform:perspective(700px) rotateX(180deg);z-index:1}
+  }
+  .seal{animation-delay:0s}
+  .seal{animation:sealLife 1.2s 0.5s forwards}
+
+  /* ---------- letter (the design) ---------- */
+  .letter{position:absolute;inset:0;z-index:2;opacity:0;
+    filter:drop-shadow(0 12px 28px rgba(150,20,80,.35));
+    animation:letterMove 7s cubic-bezier(.45,.05,.25,1) forwards}
+  @keyframes letterMove{
+    0%,27%{opacity:0;z-index:2;transform:translateY(calc(var(--W)*.26)) scale(.6);clip-path:inset(0 0 55% 0)}
+    28%,28.5%{opacity:1;z-index:2;transform:translateY(calc(var(--W)*.26)) scale(.6);clip-path:inset(0 0 55% 0)}
+    48.6%{opacity:1;z-index:2;transform:translateY(calc(var(--W)*-.2)) scale(.6);clip-path:inset(0 0 55% 0)}
+    48.7%{opacity:1;z-index:5;transform:translateY(calc(var(--W)*-.2)) scale(.6);clip-path:inset(0 0 55% 0)}
+    80%,100%{opacity:1;z-index:5;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}
+  }
+  .letter img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;user-select:none}
+
+  /* video sits behind the PNG, inside its transparent heart cutout */
+  .letter video{position:absolute;z-index:0;object-fit:cover;background:#fff;
+    left:63.65%;top:81.8%;width:31.93%;height:15.82%}
+
+  .play{position:absolute;z-index:2;left:63.95%;top:82.1%;width:31.33%;height:15.22%;
+    border:0;background:transparent;cursor:pointer;display:grid;place-items:center;
+    opacity:0;animation:fadeIn .8s 5.6s forwards;-webkit-tap-highlight-color:transparent}
+  .play i{display:grid;place-items:center;width:calc(var(--W)*.09);height:calc(var(--W)*.09);
+    border-radius:50%;background:rgba(255,255,255,.85);color:#e8478a;font-style:normal;
+    font-family:sans-serif;font-size:calc(var(--W)*.04);padding-left:.1em;
+    box-shadow:0 0 0 0 rgba(232,71,138,.55);animation:pulse 1.6s infinite}
+  .play.hide{display:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,71,138,.55)}100%{box-shadow:0 0 0 calc(var(--W)*.06) rgba(232,71,138,0)}}
+  @keyframes fadeIn{to{opacity:1}}
+
+  /* ending */
+  .ending{position:relative;z-index:1;margin-top:18px;font-size:clamp(2rem,8vw,3.2rem);color:#fff;
+    text-shadow:0 3px 12px rgba(170,20,90,.55);opacity:0;transform:translateY(12px);
+    transition:opacity 1.6s ease,transform 1.6s ease}
+  .ending.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="hearts" aria-hidden="true">
+  <span style="--x:8%;--s:22px;--d:11s;--l:0s">♥</span>
+  <span style="--x:22%;--s:14px;--d:14s;--l:3s">♥</span>
+  <span style="--x:38%;--s:26px;--d:12s;--l:6s">♥</span>
+  <span style="--x:55%;--s:16px;--d:15s;--l:1s">♥</span>
+  <span style="--x:70%;--s:24px;--d:13s;--l:4s">♥</span>
+  <span style="--x:84%;--s:18px;--d:11s;--l:8s">♥</span>
+  <span style="--x:93%;--s:12px;--d:16s;--l:2s">♥</span>
+</div>
+
+<main class="scene">
+  <div class="p back"></div>
+  <div class="p flap"></div>
+  <div class="seal">♥</div>
+  <div class="p pocket"></div>
+
+  <section class="letter">
+    <video id="vid" src="birthday-video.mp4#t=0.1" preload="auto" playsinline></video>
+    <img src="birthday-design.png" alt="Birthday letter for Akyaa">
+    <button class="play" id="play" aria-label="Play video"><i>▶</i></button>
+  </section>
+</main>
+
+<p class="ending" id="end">i still like you</p>
+
+<script>
+  var v=document.getElementById('vid'),b=document.getElementById('play'),e=document.getElementById('end');
+  b.onclick=function(){b.classList.add('hide');v.play();};
+  v.onended=function(){e.classList.add('show');};
+</script>
+</body>
+</html>
